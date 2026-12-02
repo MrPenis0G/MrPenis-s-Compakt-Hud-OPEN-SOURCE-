@@ -1,2 +1,1112 @@
 # MrPenis-s-Compakt-Hud-OPEN-SOURCE-
 its a space engineers mod and i can't fix my own mod, and wll since i made it open source. PLEASE, and i mean PLEASE fix where i messed up
+--- CODE BELOW --- [ BEWARE ] the code is in a [ SBC ] file format 
+><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+<!-- This is open source, if i catch you not giving me credit for making it i wll take ur shit down -->
+<!-- thanks! -->
+
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="MyObjectBuilder_HudDefinition">
+    <Id>
+      <TypeId>HudDefinition</TypeId>
+      <SubtypeId>Default</SubtypeId>
+    </Id>
+    <OptimalScreenRatio>
+      <X>16</X>
+      <Y>9</Y>
+    </OptimalScreenRatio>
+
+    <!-- ==================== TOOLBAR ==================== -->
+    <Toolbar>
+      <CenterPosition>
+        <X>0.5</X>
+        <Y>0.945</Y>
+      </CenterPosition>
+      <TabsOffset>
+        <X>0</X>
+        <Y>0.036</Y>
+      </TabsOffset>
+      <SelectedItemPosition>
+        <X>0</X>
+        <Y>-0.042</Y>
+      </SelectedItemPosition>
+      <SelectedItemTextScale>0.65</SelectedItemTextScale>
+      <OriginAlign>HORISONTAL_CENTER_AND_VERTICAL_BOTTOM</OriginAlign>
+      <ItemStyle>
+        <Texture>ToolbarItem_normal</Texture>
+        <TextureHighlight>ToolbarItem_highlight</TextureHighlight>
+        <VariantTexture>ToolbarVariantIcon</VariantTexture>
+        <FontNormal>Blue</FontNormal>
+        <FontHighlight>White</FontHighlight>
+        <TextScale>0.44</TextScale>
+        <ItemTextureScale>
+          <X>0.65</X>
+          <Y>0.65</Y>
+        </ItemTextureScale>
+        <Margin>
+          <Left>0.003</Left>
+          <Right>0.003</Right>
+          <Top>0.002</Top>
+          <Bottom>0.002</Bottom>
+        </Margin>
+        <VariantOffset>
+          <X>0.90</X>
+          <Y>0.35</Y>
+        </VariantOffset>
+      </ItemStyle>
+      <PageStyle>
+        <PageCompositeTexture>ToolBarTabs</PageCompositeTexture>
+        <PageHighlightCompositeTexture>ToolBarTabsHighlight</PageHighlightCompositeTexture>
+        <PagesOffset>
+          <X>-0.14</X>
+          <Y>0.042</Y>
+        </PagesOffset>
+        <NumberSize>0.48</NumberSize>
+      </PageStyle>
+      <ColorPanelStyle>
+        <Offset>
+          <X>0.14</X>
+          <Y>0.042</Y>
+        </Offset>
+        <VoxelHandPosition>
+          <X>0.74</X>
+          <Y>0.985</Y>
+        </VoxelHandPosition>
+        <Size>
+          <X>0.028</X>
+          <Y>0.007</Y>
+        </Size>
+        <Texture>ToolBarColorVariant</Texture>
+      </ColorPanelStyle>
+      <VisibleCondition xsi:type="Condition">
+        <Operator>And</Operator>
+        <Terms>
+          <Term xsi:type="StatCondition">
+            <StatId>controller_mode</StatId>
+            <Operator>Equal</Operator>
+            <Value>0</Value>
+          </Term>
+          <Term xsi:type="StatCondition">
+            <StatId>hud_mode</StatId>
+            <Operator>Above</Operator>
+            <Value>0</Value>
+          </Term>
+        </Terms>
+      </VisibleCondition>
+    </Toolbar>
+
+    <!-- ==================== GRAVITY / HORIZON INDICATOR ==================== -->
+    <GravityIndicator>
+      <OffsetPx>
+        <X>480</X>
+        <Y>-155</Y>
+      </OffsetPx>
+      <SizePx>
+        <X>76</X>
+        <Y>76</Y>
+      </SizePx>
+      <VelocitySizePx>
+        <X>12</X>
+        <Y>12</Y>
+      </VelocitySizePx>
+      <FillTexture>GravityIndicator_fill</FillTexture>
+      <OverlayTexture>GravityIndicator_circles</OverlayTexture>
+      <VelocityTexture>GravityIndicator_velocity</VelocityTexture>
+      <OriginAlign>HORISONTAL_CENTER_AND_VERTICAL_BOTTOM</OriginAlign>
+      <VisibleCondition xsi:type="Condition">
+        <Operator>And</Operator>
+        <Terms>
+          <Term xsi:type="StatCondition">
+            <StatId>controlled_is_turret</StatId>
+            <Operator>Below</Operator>
+            <Value>1</Value>
+          </Term>
+          <Term xsi:type="StatCondition">
+            <StatId>hud_mode</StatId>
+            <Operator>Above</Operator>
+            <Value>0</Value>
+          </Term>
+        </Terms>
+      </VisibleCondition>
+    </GravityIndicator>
+
+    <!-- ==================== CROSSHAIR ==================== -->
+    <Crosshair>
+      <Position>
+        <X>0</X>
+        <Y>0</Y>
+      </Position>
+      <OriginAlign>HORISONTAL_CENTER_AND_VERTICAL_CENTER</OriginAlign>
+      <VisibleCondition xsi:type="StatCondition">
+        <StatId>hud_mode</StatId>
+        <Operator>Above</Operator>
+        <Value>0</Value>
+      </VisibleCondition>
+      <ApplyHudScale>true</ApplyHudScale>
+      <StatStyles>
+        <!-- Reload progress circle (shows when reloading) -->
+        <StatStyle xsi:type="MyObjectBuilder_CircularProgressBarStatVisualStyle">
+          <StatId>controlled_reloading</StatId>
+          <StatCriticalValue>0</StatCriticalValue>
+          <OffsetPx>
+            <X>-20</X>
+            <Y>-20</Y>
+          </OffsetPx>
+          <SizePx>
+            <X>40</X>
+            <Y>40</Y>
+          </SizePx>
+          <NumberOfSegments>14</NumberOfSegments>
+          <SegmentTexture>ReloadCircle</SegmentTexture>
+          <SegmentSizePx>
+            <X>9</X>
+            <Y>9</Y>
+          </SegmentSizePx>
+          <SegmentOrigin>
+            <X>0</X>
+            <Y>12</Y>
+          </SegmentOrigin>
+          <SpacingAngle>26</SpacingAngle>
+          <AngleOffset>90</AngleOffset>
+          <Animate>false</Animate>
+          <ShowEmptySegments>false</ShowEmptySegments>
+          <EmptySegmentColorMask>
+            <X>0.2</X>
+            <Y>1</Y>
+            <Z>0.4</Z>
+            <W>0.2</W>
+          </EmptySegmentColorMask>
+          <FullSegmentColorMask>
+            <X>0.2</X>
+            <Y>1</Y>
+            <Z>0.4</Z>
+            <W>1</W>
+          </FullSegmentColorMask>
+          <AnimatedSegmentColorMask>
+            <X>0.4</X>
+            <Y>1</Y>
+            <Z>0.6</Z>
+            <W>0.8</W>
+          </AnimatedSegmentColorMask>
+        </StatStyle>
+      </StatStyles>
+    </Crosshair>
+
+    <!-- ==================== STAT CONTROLS ==================== -->
+    <StatControls>
+
+      <!-- ========== LEFT SIDE - SUIT STUFF ========== -->
+      <StatControl>
+        <VisibleCondition xsi:type="StatCondition">
+          <StatId>hud_mode</StatId>
+          <Operator>Above</Operator>
+          <Value>0</Value>
+        </VisibleCondition>
+        <ApplyHudScale>false</ApplyHudScale>
+        <Position>
+          <X>0</X>
+          <Y>0</Y>
+        </Position>
+        <OriginAlign>HORISONTAL_LEFT_AND_VERTICAL_BOTTOM</OriginAlign>
+        <StatStyles>
+          <!-- Background -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <OffsetPx>
+              <X>12</X>
+              <Y>-128</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>215</X>
+              <Y>116</Y>
+            </SizePx>
+            <Category>Background</Category>
+            <Texture>Background</Texture>
+          </StatStyle>
+
+          <!-- Title -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>SUIT STUFF</Text>
+            <OffsetPx>
+              <X>18</X>
+              <Y>-118</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.75</X>
+              <Y>0.85</Y>
+              <Z>0.95</Z>
+              <W>0.9</W>
+            </ColorMask>
+            <Scale>0.45</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- TEMP -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>environment_temperature_level</StatId>
+            <OffsetPx>
+              <X>18</X>
+              <Y>-104</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>16</X>
+              <Y>16</Y>
+            </SizePx>
+            <Texture>TemperatureIcon</Texture>
+            <ColorMask>
+              <X>0.9</X>
+              <Y>0.9</Y>
+              <Z>0.27</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>TEMP</Text>
+            <OffsetPx>
+              <X>38</X>
+              <Y>-96</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- ATMOSPHERE -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>environment_oxygen_level</StatId>
+            <OffsetPx>
+              <X>105</X>
+              <Y>-104</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>16</X>
+              <Y>16</Y>
+            </SizePx>
+            <Texture>OxygenIcon</Texture>
+            <ColorMask>
+              <X>0.39</X>
+              <Y>0.78</Y>
+              <Z>0.94</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>ATMOSPHERE</Text>
+            <OffsetPx>
+              <X>125</X>
+              <Y>-96</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- Jetpack / Helmet / Broadcast / Flashlight -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>player_jetpack</StatId>
+            <OffsetPx>
+              <X>18</X>
+              <Y>-78</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>24</X>
+              <Y>24</Y>
+            </SizePx>
+            <Texture>Jetpack</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>J</Text>
+            <OffsetPx>
+              <X>44</X>
+              <Y>-66</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>player_helmet</StatId>
+            <OffsetPx>
+              <X>64</X>
+              <Y>-78</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>24</X>
+              <Y>24</Y>
+            </SizePx>
+            <Texture>PlayerHelmetOn</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>X</Text>
+            <OffsetPx>
+              <X>90</X>
+              <Y>-66</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>player_broadcasting</StatId>
+            <OffsetPx>
+              <X>110</X>
+              <Y>-78</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>24</X>
+              <Y>24</Y>
+            </SizePx>
+            <Texture>PlayerBroadcastingOn</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>O</Text>
+            <OffsetPx>
+              <X>136</X>
+              <Y>-66</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>player_flashlight</StatId>
+            <OffsetPx>
+              <X>156</X>
+              <Y>-78</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>24</X>
+              <Y>24</Y>
+            </SizePx>
+            <Texture>Flashlight</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>L</Text>
+            <OffsetPx>
+              <X>182</X>
+              <Y>-66</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- Speed bar -->
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>controlled_speed</StatId>
+            <OffsetPx>
+              <X>18</X>
+              <Y>-42</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>155</X>
+              <Y>22</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.2</X>
+                <Y>0.95</Y>
+                <Z>0.45</Z>
+                <W>0.9</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>controlled_speed</StatId>
+            <Text>{STAT} m/s</Text>
+            <OffsetPx>
+              <X>24</X>
+              <Y>-31</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>16</X>
+              <Y>16</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.55</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- Dampeners -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>DAMPN</Text>
+            <OffsetPx>
+              <X>180</X>
+              <Y>-48</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>11</X>
+              <Y>11</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.7</X>
+              <Y>0.8</Y>
+              <Z>0.9</Z>
+              <W>0.85</W>
+            </ColorMask>
+            <Scale>0.4</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>controlled_dampeners</StatId>
+            <OffsetPx>
+              <X>182</X>
+              <Y>-38</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>22</X>
+              <Y>20</Y>
+            </SizePx>
+            <Texture>DampenersOn</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>Z</Text>
+            <OffsetPx>
+              <X>206</X>
+              <Y>-28</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+        </StatStyles>
+      </StatControl>
+
+      <!-- ========== RIGHT SIDE - HORIZON / POWER / HEALTH ========== -->
+      <StatControl>
+        <VisibleCondition xsi:type="StatCondition">
+          <StatId>hud_mode</StatId>
+          <Operator>Above</Operator>
+          <Value>0</Value>
+        </VisibleCondition>
+        <ApplyHudScale>false</ApplyHudScale>
+        <Position>
+          <X>1</X>
+          <Y>0</Y>
+        </Position>
+        <OriginAlign>HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM</OriginAlign>
+        <StatStyles>
+          <!-- Background -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <OffsetPx>
+              <X>-248</X>
+              <Y>-134</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>236</X>
+              <Y>122</Y>
+            </SizePx>
+            <Category>Background</Category>
+            <Texture>Background</Texture>
+          </StatStyle>
+
+          <!-- Title -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>HORIZON</Text>
+            <OffsetPx>
+              <X>-240</X>
+              <Y>-210</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.75</X>
+              <Y>0.85</Y>
+              <Z>0.95</Z>
+              <W>0.9</W>
+            </ColorMask>
+            <Scale>0.45</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- Handbrake / Broadcast / Power icons -->
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>controlled_handbreak</StatId>
+            <OffsetPx>
+              <X>-225</X>
+              <Y>-126</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>22</X>
+              <Y>22</Y>
+            </SizePx>
+            <Texture>Handbrake</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>P</Text>
+            <OffsetPx>
+              <X>-200</X>
+              <Y>-115</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>controlled_broadcasting</StatId>
+            <OffsetPx>
+              <X>-155</X>
+              <Y>-126</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>22</X>
+              <Y>22</Y>
+            </SizePx>
+            <Texture>GridBroadcastingOn</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>O</Text>
+            <OffsetPx>
+              <X>-130</X>
+              <Y>-115</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <StatStyle xsi:type="MyObjectBuilder_ImageStatVisualStyle">
+            <StatId>controlled_reactors</StatId>
+            <OffsetPx>
+              <X>-85</X>
+              <Y>-126</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>22</X>
+              <Y>22</Y>
+            </SizePx>
+            <Texture>GridPower</Texture>
+            <ColorMask>
+              <X>0.2</X>
+              <Y>1</Y>
+              <Z>0.4</Z>
+              <W>1</W>
+            </ColorMask>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>Y</Text>
+            <OffsetPx>
+              <X>-60</X>
+              <Y>-115</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.48</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- H2 -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>H2</Text>
+            <OffsetPx>
+              <X>-240</X>
+              <Y>-95</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>11</X>
+              <Y>11</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.4</X>
+              <Y>0.9</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.45</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_hydrogen</StatId>
+            <OffsetPx>
+              <X>-215</X>
+              <Y>-99</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>196</X>
+              <Y>10</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.06</X>
+                <Y>0.82</Y>
+                <Z>0.61</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+
+          <!-- INV -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>INV</Text>
+            <OffsetPx>
+              <X>-240</X>
+              <Y>-78</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>11</X>
+              <Y>11</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.9</X>
+              <Y>0.85</Y>
+              <Z>0.5</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.42</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_inventory_capacity</StatId>
+            <OffsetPx>
+              <X>-208</X>
+              <Y>-82</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>66</X>
+              <Y>9</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.9</X>
+                <Y>0.75</Y>
+                <Z>0.2</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+
+          <!-- FOOD -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>FOOD</Text>
+            <OffsetPx>
+              <X>-240</X>
+              <Y>-62</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>11</X>
+              <Y>11</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.95</X>
+              <Y>0.5</Y>
+              <Z>0.3</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.42</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_food</StatId>
+            <OffsetPx>
+              <X>-208</X>
+              <Y>-66</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>66</X>
+              <Y>9</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.9</X>
+                <Y>0.3</Y>
+                <Z>0.3</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+
+          <!-- O2 -->
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_oxygen</StatId>
+            <OffsetPx>
+              <X>-134</X>
+              <Y>-82</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>54</X>
+              <Y>26</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.39</X>
+                <Y>0.78</Y>
+                <Z>0.94</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>O2</Text>
+            <OffsetPx>
+              <X>-126</X>
+              <Y>-69</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>13</X>
+              <Y>13</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.5</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- POWER -->
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_energy</StatId>
+            <OffsetPx>
+              <X>-74</X>
+              <Y>-82</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>56</X>
+              <Y>26</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>1</X>
+                <Y>0.78</Y>
+                <Z>0.06</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>POWER</Text>
+            <OffsetPx>
+              <X>-70</X>
+              <Y>-69</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>12</X>
+              <Y>12</Y>
+            </SizePx>
+            <ColorMask>
+              <X>1</X>
+              <Y>1</Y>
+              <Z>1</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.46</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+
+          <!-- HEALTH -->
+          <StatStyle xsi:type="MyObjectBuilder_TextStatVisualStyle">
+            <StatId>hud_mode</StatId>
+            <Text>HEALTH</Text>
+            <OffsetPx>
+              <X>-240</X>
+              <Y>-46</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>11</X>
+              <Y>11</Y>
+            </SizePx>
+            <ColorMask>
+              <X>0.3</X>
+              <Y>0.95</Y>
+              <Z>0.3</Z>
+              <W>1</W>
+            </ColorMask>
+            <Scale>0.45</Scale>
+            <TextAlign>HORISONTAL_LEFT_AND_VERTICAL_CENTER</TextAlign>
+            <Font>White</Font>
+          </StatStyle>
+          <StatStyle xsi:type="MyObjectBuilder_ProgressBarStatVisualStyle">
+            <StatId>player_health</StatId>
+            <OffsetPx>
+              <X>-188</X>
+              <Y>-50</Y>
+            </OffsetPx>
+            <SizePx>
+              <X>170</X>
+              <Y>12</Y>
+            </SizePx>
+            <SimpleStyle>
+              <BackgroundTexture>DrillBarBackground</BackgroundTexture>
+              <ProgressTexture>DrillBarProgress</ProgressTexture>
+              <ProgressTextureOffsetPx>
+                <X>0</X>
+                <Y>0</Y>
+              </ProgressTextureOffsetPx>
+              <ProgressColorMask>
+                <X>0.27</X>
+                <Y>0.9</Y>
+                <Z>0.27</Z>
+                <W>1</W>
+              </ProgressColorMask>
+              <BackgroundColorMask>
+                <X>0.2</X>
+                <Y>0.22</Y>
+                <Z>0.25</Z>
+                <W>0.9</W>
+              </BackgroundColorMask>
+            </SimpleStyle>
+          </StatStyle>
+        </StatStyles>
+      </StatControl>
+
+    </StatControls>
+  </Definition>
+</Definitions>
